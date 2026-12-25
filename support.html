@@ -38,7 +38,7 @@
             <details>
                 <summary><h3>How does ShotSift work?</h3></summary>
                 <div class="faq-answer">
-                    <p>ShotSift scans your photo library entirely on your device using Apple's built-in frameworks. It analyzes photos to find duplicates, screenshots, bursts and, with Premium, similar and blurry images. Photo analysis happens locally on your device, and ShotSift does not upload your photos. If you use iCloud Photos, the Photos app may download originals from iCloud (for example when you view a photo in full size), and deletions sync to your other devices that use the same library.</p>
+                    <p>ShotSift scans your photo library entirely on your device (on iPhone and iPad with Apple's built-in frameworks, on Android through Android's media store). It analyzes photos to find duplicates, screenshots, bursts and, with Premium, similar and blurry images. Photo analysis happens locally on your device, and ShotSift does not upload your photos. On iPhone and iPad, if you use iCloud Photos, the Photos app may download originals from iCloud (for example when you view a photo in full size), and deletions sync to your other devices that use the same library.</p>
                 </div>
             </details>
 
@@ -50,15 +50,15 @@
                         <li>All photo analysis happens on your device</li>
                         <li>No photos are uploaded to any server</li>
                         <li>No tracking or analytics</li>
-                        <li>No third-party SDKs</li>
-                        <li>Scanning and analysis work without an internet connection; iCloud Photos downloads (if you allow them) and App Store purchases or restores need one</li>
+                        <li>No advertising or tracking SDKs. The Android version uses Google Play Billing for the optional purchase</li>
+                        <li>Scanning and analysis work without an internet connection; purchases, restores and, on iPhone and iPad, iCloud Photos downloads (if you allow them) need one</li>
                     </ul>
                     <p>Your photos stay yours, always.</p>
                 </div>
             </details>
 
             <details>
-                <summary><h3>Why do some photos appear blurry?</h3></summary>
+                <summary><h3>Why do some photos appear blurry? (iPhone and iPad)</h3></summary>
                 <div class="faq-answer">
                     <p>Photos stored in iCloud may appear blurry in the preview if they haven't been downloaded to your device yet. Look for the cloud icon on thumbnails - this indicates the photo is in iCloud. You can:</p>
                     <ul>
@@ -71,7 +71,7 @@
             <details>
                 <summary><h3>What's the difference between free and premium?</h3></summary>
                 <div class="faq-answer">
-                    <p><strong>Free features include:</strong></p>
+                    <p><strong>Free on iPhone and iPad:</strong></p>
                     <ul>
                         <li>Duplicate detection</li>
                         <li>Screenshot detection</li>
@@ -79,12 +79,13 @@
                         <li>Live Photo detection</li>
                         <li>25 free deletions in total on each installation (not per day)</li>
                     </ul>
+                    <p><strong>Free on Android:</strong> duplicates, screenshots and bursts, with up to 25 deletions per day.</p>
                     <p><strong>Premium adds:</strong></p>
                     <ul>
-                        <li>Similar photo detection (on-device image fingerprints with Apple's Vision framework)</li>
+                        <li>Similar photo detection (on-device image fingerprints)</li>
                         <li>Best shot suggestions</li>
                         <li>Blurry photo detection (simple sharpness measure)</li>
-                        <li>Long video finder (file size where available)</li>
+                        <li>Long video finder on iPhone and iPad (file size where available), large video finder on Android</li>
                         <li>Unlimited deletions</li>
                     </ul>
                 </div>
@@ -100,15 +101,17 @@
                         <li>Tap the "Delete" button</li>
                         <li>Confirm the deletion</li>
                     </ol>
-                    <p>Deleted photos are moved to "Recently Deleted" in the Photos app. You can recover them there for about 30 days; after that, Photos deletes them permanently. Anything you delete from "Recently Deleted" yourself is gone right away.</p>
-                    <p>From version 1.3.5, favorites are never selected automatically (not by smart rules and not by "Select all" or "Keep 1"). ShotSift checks the favorite status again right before deleting: a photo that became a favorite after you selected it is kept. To delete a favorite, tap it to select it yourself.</p>
+                    <p><strong>iPhone and iPad:</strong> Deleted photos are moved to "Recently Deleted" in the Photos app. You can recover them there for about 30 days; after that, Photos deletes them permanently. Anything you delete from "Recently Deleted" yourself is gone right away.</p>
+                    <p><strong>Android 11 or later:</strong> Android asks you to confirm, then the items go to the trash for 30 days. <strong>Older Android versions</strong> have no such trash: deleted items are removed permanently.</p>
+                    <p>On iPhone and iPad, from version 1.3.5, favorites are never selected automatically (not by smart rules and not by "Select all" or "Keep 1"). ShotSift checks the favorite status again right before deleting: a photo that became a favorite after you selected it is kept. To delete a favorite, tap it to select it yourself.</p>
                 </div>
             </details>
 
             <details>
                 <summary><h3>Can I recover deleted photos?</h3></summary>
                 <div class="faq-answer">
-                    <p>For about 30 days. When you delete photos through ShotSift, they're moved to the "Recently Deleted" album in the Photos app. Open the Photos app, go to "Recently Deleted" and recover the photos you want to keep. After about 30 days, Photos deletes them permanently, and items you remove from "Recently Deleted" yourself cannot be recovered. ShotSift itself keeps no copies.</p>
+                    <p><strong>iPhone and iPad:</strong> For about 30 days. When you delete photos through ShotSift, they're moved to the "Recently Deleted" album in the Photos app. Open the Photos app, go to "Recently Deleted" and recover the photos you want to keep. After about 30 days, Photos deletes them permanently, and items you remove from "Recently Deleted" yourself cannot be recovered. ShotSift itself keeps no copies.</p>
+                    <p><strong>Android 11 or later:</strong> Deleted items stay in the trash for 30 days. You can restore them there with a gallery or files app that shows the trash. <strong>Older Android versions:</strong> deleted items cannot be recovered.</p>
                 </div>
             </details>
 
@@ -122,7 +125,7 @@
             <details>
                 <summary><h3>What are "similar photos"?</h3></summary>
                 <div class="faq-answer">
-                    <p>Similar photos are near-duplicates - photos that look very similar but aren't identical. This feature uses Apple's Vision framework to analyze photo content and group similar images together. It helps you find multiple shots of the same scene and pick the best one.</p>
+                    <p>Similar photos are near-duplicates - photos that look very similar but aren't identical. This feature compares image fingerprints on your device and groups similar images together; on iPhone and iPad it uses Apple's Vision framework for this. It helps you find multiple shots of the same scene and pick the best one.</p>
                 </div>
             </details>
 
@@ -136,13 +139,13 @@
             <details>
                 <summary><h3>How do I restore my purchase?</h3></summary>
                 <div class="faq-answer">
-                    <p>If you purchased ShotSift Premium on another device or after reinstalling the app:</p>
+                    <p>If you bought ShotSift Premium earlier on another device of the same platform, or reinstalled the app:</p>
                     <ol>
                         <li>Open ShotSift</li>
                         <li>Tap the Premium/paywall screen</li>
                         <li>Tap "Restore Purchases"</li>
                     </ol>
-                    <p>Your purchase is linked to your Apple ID and will be restored automatically.</p>
+                    <p>Your purchase is linked to your Apple Account (iPhone, iPad) or Google account (Android), so use the same account. Purchases do not carry over between iOS and Android.</p>
                 </div>
             </details>
 
@@ -162,15 +165,15 @@
             <details>
                 <summary><h3>Can I cancel my purchase?</h3></summary>
                 <div class="faq-answer">
-                    <p>ShotSift is free to download. ShotSift Premium is optional. Starting with version 1.3.6, the app offers Premium only as a one-time purchase that does not renew. Earlier versions also offered subscriptions. If you have a ShotSift subscription, Premium stays active for as long as your subscription runs: a yearly subscription renews automatically until you cancel it at least 24 hours before the end of the current period; monthly and weekly subscriptions are no longer renewed and end at the end of their current period. To manage or cancel a subscription on iPhone or iPad, open Settings &gt; [your name] &gt; Subscriptions, select ShotSift and tap "Cancel Subscription".</p>
-                    <p>If you're not satisfied with a purchase, you can request a refund directly from Apple:</p>
+                    <p>ShotSift is free to download. ShotSift Premium is optional. On Android, Premium is a one-time purchase that does not renew. On iPhone and iPad, starting with version 1.3.6, the app also offers Premium only as a one-time purchase. Earlier iOS versions also offered subscriptions. If you have a ShotSift subscription, Premium stays active for as long as your subscription runs: a yearly subscription renews automatically until you cancel it at least 24 hours before the end of the current period; monthly and weekly subscriptions are no longer renewed and end at the end of their current period. To manage or cancel a subscription on iPhone or iPad, open Settings &gt; [your name] &gt; Subscriptions, select ShotSift and tap "Cancel Subscription".</p>
+                    <p>If you're not satisfied with a purchase, you can request a refund. <strong>On iPhone and iPad</strong>, from Apple:</p>
                     <ol>
                         <li>Go to reportaproblem.apple.com</li>
-                        <li>Sign in with your Apple ID</li>
+                        <li>Sign in with your Apple Account</li>
                         <li>Find your ShotSift purchase</li>
                         <li>Select "Request a refund"</li>
                     </ol>
-                    <p>Apple typically processes refund requests within 48 hours.</p>
+                    <p><strong>On Android</strong>, request the refund through Google Play, as described in the <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener">Google Play Help</a>.</p>
                 </div>
             </details>
         </div>
