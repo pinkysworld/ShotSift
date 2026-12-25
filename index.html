@@ -37,16 +37,16 @@
         .badges img { height: 48px; width: auto; }
         .terms { font-size: .95rem; color: #bdd2dc; }
         .terms + .terms { margin-top: 12px; }
-        .devices { position: relative; height: 700px; margin-top: 36px; }
-        .devices .ipad { position: absolute; left: 130px; top: 0; width: 620px; max-width: none; border-radius: 26px 26px 0 0; }
-        .devices .iphone { position: absolute; left: 0; top: 122px; width: 272px; border-radius: 38px; box-shadow: 0 0 0 7px var(--deep), 0 22px 50px rgba(4,22,32,.45); }
+        .devices { display: flex; gap: 22px; align-items: flex-start; padding: 60px 0 72px; }
+        .devices img { min-width: 0; border-radius: 12px; }
+        .devices .ipad { flex: 1240 1 0; }
+        .devices .iphone { flex: 761 1 0; }
 
         .scan { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 60px; align-items: center; padding: 104px 0 96px; }
-        .scan figure { background: var(--pale); border-radius: 24px; padding: 14px; }
-        .scan figure img { border-radius: 14px; }
+        .scan figure img { border-radius: 12px; border: 1px solid var(--line); }
         .scan p { margin-top: 18px; color: var(--soft); font-size: 1.08rem; }
 
-        .finds { border-top: 1px solid var(--line); padding: 88px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 0 90px; }
+        .finds { border-top: 1px solid var(--line); padding: 88px 0 72px; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 0 90px; }
         .finds h2 { grid-column: 1 / -1; margin-bottom: 34px; }
         .group { font-weight: 700; font-size: 1.08rem; color: var(--ink); padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
         .group + ul { margin-bottom: 52px; }
@@ -56,16 +56,15 @@
         .list p { color: var(--soft); margin-top: 3px; max-width: 34rem; }
         .tile { width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center; }
         .tile svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-        .finds figure { align-self: end; background: var(--pale); border-radius: 28px 28px 0 0; padding: 26px 26px 0; height: 640px; overflow: hidden; }
-        .finds figure img { border-radius: 30px 30px 0 0; box-shadow: 0 0 0 1px var(--line); }
+        .finds figure { align-self: start; }
+        .finds figure img { border-radius: 12px; border: 1px solid var(--line); }
 
         .review { background: #101317; color: #f0f3f6; }
         .review .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 270px 270px; gap: 34px; align-items: start; padding: 96px 0; }
         .review-text { padding-right: 40px; }
         .review p { color: #b9c3cc; margin-top: 20px; }
         .review figcaption { font-size: .9rem; color: #aab5bf; margin-top: 14px; }
-        .review figure img { border-radius: 22px; outline: 1px solid #353b43; }
-        .review figure:last-child { margin-top: 64px; }
+        .review figure img { border-radius: 12px; border: 1px solid #353b43; }
 
         .private { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 60px; padding: 100px 0; }
         .private p { font-size: 1.15rem; }
@@ -81,28 +80,24 @@
             .hero, .scan, .finds, .private { grid-template-columns: minmax(0, 1fr); }
             .hero { gap: 0; }
             .hero-text { padding: 52px 0 16px; max-width: 36rem; }
-            .devices { height: 560px; margin-top: 28px; }
+            .devices { padding: 24px 0 56px; max-width: 700px; }
             .scan { gap: 32px; padding: 68px 0; }
             .scan > div { order: -1; }
-            .finds { padding-top: 64px; }
-            .finds figure { width: min(330px, 100%); height: 520px; margin: 0 auto; }
+            .finds { padding: 64px 0; }
+            .finds figure { width: min(300px, 100%); }
             .review .wrap { grid-template-columns: 1fr 1fr; padding: 68px 0; gap: 30px 20px; }
             .review-text { grid-column: 1 / -1; padding: 0; }
             .review figure img { width: 100%; }
-            .review figure:last-child { margin-top: 0; }
             .private { gap: 22px; padding: 68px 0; }
         }
         @media (max-width: 520px) {
             body { font-size: 16px; }
             .bar ul { gap: 16px; font-size: .95rem; }
             .brand { font-size: 1rem; gap: 8px; }
-            .devices { height: 470px; }
-            .devices .ipad { left: 96px; width: 440px; border-radius: 18px 0 0 0; }
-            .devices .iphone { width: 210px; top: 64px; border-radius: 30px; box-shadow: 0 0 0 5px var(--deep); }
-            .scan figure { margin-inline: -10px; padding: 8px; border-radius: 16px; }
+            .devices { gap: 12px; }
+            .devices img { border-radius: 8px; }
             .list li { grid-template-columns: 42px 1fr; gap: 15px; }
             .tile { width: 42px; height: 42px; }
-            .review figure img { border-radius: 14px; }
         }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
@@ -132,8 +127,8 @@
                 <p class="terms">Screenshots show sample data.</p>
             </div>
             <div class="devices">
+                <img class="iphone" src="assets/iphone-results.webp" width="720" height="1564" alt="ShotSift results on iPhone with sample data, with the reclaimable space at the top.">
                 <img class="ipad" src="assets/ipad-results.webp" width="1240" height="1653" alt="ShotSift results on iPad with sample data: duplicates, screenshots, bursts and Live Photos, each with a count and a size.">
-                <img class="iphone" src="assets/iphone-results.webp" width="720" height="1564" alt="The same results screen on iPhone, with the reclaimable space at the top.">
             </div>
         </div>
     </div>
